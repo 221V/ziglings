@@ -39,20 +39,20 @@ const llamas = makeLlamas(llama_count);
 
 // And here's the function. Note that the return value type
 // depends on one of the input arguments!
-fn makeLlamas(count: usize) [count]u8 {
-    var temp: [count]u8 = undefined;
-    var i = 0;
-
-    // Note that this does NOT need to be an inline 'while'.
-    while (i < count) : (i += 1) {
-        temp[i] = i;
-    }
-
-    return temp;
+fn makeLlamas(count: usize) [count]u8{
+  var temp: [count]u8 = undefined;
+  var i = 0;
+  
+  // Note that this does NOT need to be an inline 'while'.
+  while(i < count) : (i += 1){
+    temp[i] = i;
+  }
+  
+  return temp;
 }
 
-pub fn main() void {
-    print("My llama value is {}.\n", .{llamas[2]});
+pub fn main() void{
+  print("My llama value is {}.\n", .{llamas[2]});
 }
 //
 // The lesson here is to not pepper your program with 'comptime'
@@ -60,3 +60,4 @@ pub fn main() void {
 // time contexts and Zig's aggressive evaluation of any
 // expression it can figure out at compile time, it's sometimes
 // surprising how few places actually need the keyword.
+
