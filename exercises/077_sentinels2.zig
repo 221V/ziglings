@@ -36,31 +36,32 @@
 //
 const print = @import("std").debug.print;
 
-const WeirdContainer = struct {
-    data: [*]const u8,
-    length: usize,
+const WeirdContainer = struct{
+  data: [*]const u8,
+  length: usize,
 };
 
-pub fn main() void {
-    // WeirdContainer is an awkward way to house a string.
-    //
-    // Being a many-item pointer (with no sentinel termination),
-    // the 'data' field "loses" the length information AND the
-    // sentinel termination of the string literal "Weird Data!".
-    //
-    // Luckily, the 'length' field makes it possible to still
-    // work with this value.
-    const foo = WeirdContainer{
-        .data = "Weird Data!",
-        .length = 11,
-    };
-
-    // How do we get a printable value from 'foo'? One way is to
-    // turn it into something with a known length. We do have a
-    // length... You've actually solved this problem before!
-    //
-    // Here's a big hint: do you remember how to take a slice?
-    const printable = ???;
-
-    print("{s}\n", .{printable});
+pub fn main() void{
+  // WeirdContainer is an awkward way to house a string.
+  //
+  // Being a many-item pointer (with no sentinel termination),
+  // the 'data' field "loses" the length information AND the
+  // sentinel termination of the string literal "Weird Data!".
+  //
+  // Luckily, the 'length' field makes it possible to still
+  // work with this value.
+  const foo = WeirdContainer{
+    .data = "Weird Data!",
+    .length = 11,
+  };
+  
+  // How do we get a printable value from 'foo'? One way is to
+  // turn it into something with a known length. We do have a
+  // length... You've actually solved this problem before!
+  //
+  // Here's a big hint: do you remember how to take a slice?
+  const printable = foo.data[0 .. foo.length];
+  
+  print("{s}\n", .{printable});
 }
+
