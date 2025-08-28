@@ -41,65 +41,66 @@
 const print = @import("std").debug.print;
 const sentinel = @import("std").meta.sentinel;
 
-pub fn main() void {
-    // Here's a zero-terminated array of u32 values:
-    var nums = [_:0]u32{ 1, 2, 3, 4, 5, 6 };
-
-    // And here's a zero-terminated many-item pointer:
-    const ptr: [*:0]u32 = &nums;
-
-    // For fun, let's replace the value at position 3 with the
-    // sentinel value 0. This seems kind of naughty.
-    nums[3] = 0;
-
-    // So now we have a zero-terminated array and a many-item
-    // pointer that reference the same data: a sequence of
-    // numbers that both ends in and CONTAINS the sentinel value.
-    //
-    // Attempting to loop through and print both of these should
-    // demonstrate how they are similar and different.
-    //
-    // (It turns out that the array prints completely, including
-    // the sentinel 0 in the middle. The many-item pointer stops
-    // at the first sentinel value.)
-    printSequence(nums);
-    printSequence(ptr);
-
-    print("\n", .{});
+pub fn main() void{
+  // Here's a zero-terminated array of u32 values:
+  var nums = [_:0]u32{ 1, 2, 3, 4, 5, 6 };
+  
+  // And here's a zero-terminated many-item pointer:
+  const ptr: [*:0]u32 = &nums;
+  
+  // For fun, let's replace the value at position 3 with the
+  // sentinel value 0. This seems kind of naughty.
+  nums[3] = 0;
+  
+  // So now we have a zero-terminated array and a many-item
+  // pointer that reference the same data: a sequence of
+  // numbers that both ends in and CONTAINS the sentinel value.
+  //
+  // Attempting to loop through and print both of these should
+  // demonstrate how they are similar and different.
+  //
+  // (It turns out that the array prints completely, including
+  // the sentinel 0 in the middle. The many-item pointer stops
+  // at the first sentinel value.)
+  printSequence(nums);
+  printSequence(ptr);
+  
+  print("\n", .{});
 }
 
 // Here's our generic sequence printing function. It's nearly
 // complete, but there are a couple of missing bits. Please fix
 // them!
-fn printSequence(my_seq: anytype) void {
-    const my_typeinfo = @typeInfo(@TypeOf(my_seq));
-
-    // The TypeInfo contained in my_typeinfo is a union. We use
-    // a switch to handle printing the Array or Pointer fields,
-    // depending on which type of my_seq was passed in:
-    switch (my_typeinfo) {
-        .array => {
-            print("Array:", .{});
-
-            // Loop through the items in my_seq.
-            for (???) |s| {
-                print("{}", .{s});
-            }
-        },
-        .pointer => {
-            // Check this out - it's pretty cool:
-            const my_sentinel = sentinel(@TypeOf(my_seq));
-            print("Many-item pointer:", .{});
-
-            // Loop through the items in my_seq until we hit the
-            // sentinel value.
-            var i: usize = 0;
-            while (??? != my_sentinel) {
-                print("{}", .{my_seq[i]});
-                i += 1;
-            }
-        },
-        else => unreachable,
-    }
-    print(". ", .{});
+fn printSequence(my_seq: anytype) void{
+  const my_typeinfo = @typeInfo(@TypeOf(my_seq));
+  
+  // The TypeInfo contained in my_typeinfo is a union. We use
+  // a switch to handle printing the Array or Pointer fields,
+  // depending on which type of my_seq was passed in:
+  switch(my_typeinfo){
+    .array => {
+      print("Array:", .{});
+      
+      // Loop through the items in my_seq.
+      for(my_seq) |s|{
+        print("{}", .{s});
+      }
+    },
+    .pointer => {
+      // Check this out - it's pretty cool:
+      const my_sentinel = sentinel(@TypeOf(my_seq));
+      print("Many-item pointer:", .{});
+      
+      // Loop through the items in my_seq until we hit the
+      // sentinel value.
+      var i: usize = 0;
+      while(my_seq[i] != my_sentinel){
+        print("{}", .{my_seq[i]});
+        i += 1;
+      }
+    },
+    else => unreachable,
+  }
+  print(". ", .{});
 }
+
