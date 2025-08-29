@@ -12,24 +12,25 @@
 //
 const print = @import("std").debug.print;
 
-pub fn main() void {
-    print("A", .{});
-
-    var frame = async suspendable();
-
-    print("X", .{});
-
-    resume frame;
-
-    print("F", .{});
+pub fn main() void{
+  print("A", .{});
+  
+  var frame = async suspendable();
+  
+  print("X", .{});
+  
+  resume frame;
+  
+  print("F", .{});
 }
 
-fn suspendable() void {
+fn suspendable() void{
+  print("X", .{});
+  
+  suspend{
     print("X", .{});
-
-    suspend {
-        print("X", .{});
-    }
-
-    print("X", .{});
+  }
+  
+  print("X", .{});
 }
+
