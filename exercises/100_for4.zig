@@ -35,18 +35,18 @@
 const std = @import("std");
 const print = std.debug.print;
 
-pub fn main() void {
-    const hex_nums = [_]u8{ 0xb, 0x2a, 0x77 };
-    const dec_nums = [_]u8{ 11, 42, 119 };
-
-    for (hex_nums, ???) |hn, ???| {
-        if (hn != dn) {
-            print("Uh oh! Found a mismatch: {d} vs {d}\n", .{ hn, dn });
-            return;
-        }
+pub fn main() void{
+  const hex_nums = [_]u8{ 0xb, 0x2a, 0x77 };
+  const dec_nums = [_]u8{ 11, 42, 119 };
+  
+  for(hex_nums, dec_nums) |hn, dn|{
+    if(hn != dn){
+      print("Uh oh! Found a mismatch: {d} vs {d}\n", .{ hn, dn });
+      return;
     }
-
-    print("Arrays match!\n", .{});
+  }
+  
+  print("Arrays match!\n", .{});
 }
 //
 // You are perhaps wondering what happens if one of the two lists
@@ -60,3 +60,4 @@ pub fn main() void {
 //    +-------------+
 //
 // Please keep your celebrating within the area provided.
+
