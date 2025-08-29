@@ -53,61 +53,61 @@
 //
 const std = @import("std");
 
-const Ant = struct {
-    still_alive: bool,
-
-    pub fn print(self: Ant) void {
-        std.debug.print("Ant is {s}.\n", .{if (self.still_alive) "alive" else "dead"});
-    }
+const Ant = struct{
+  still_alive: bool,
+  
+  pub fn print(self: Ant) void{
+    std.debug.print("Ant is {s}.\n", .{if (self.still_alive) "alive" else "dead"});
+  }
 };
 
-const Bee = struct {
-    flowers_visited: u16,
-
-    pub fn print(self: Bee) void {
-        std.debug.print("Bee visited {} flowers.\n", .{self.flowers_visited});
-    }
+const Bee = struct{
+  flowers_visited: u16,
+  
+  pub fn print(self: Bee) void{
+    std.debug.print("Bee visited {} flowers.\n", .{self.flowers_visited});
+  }
 };
 
 // Here's the new grasshopper. Notice how we've also added print
 // methods to each insect.
-const Grasshopper = struct {
-    distance_hopped: u16,
-
-    pub fn print(self: Grasshopper) void {
-        std.debug.print("Grasshopper hopped {} meters.\n", .{self.distance_hopped});
-    }
+const Grasshopper = struct{
+  distance_hopped: u16,
+  
+  pub fn print(self: Grasshopper) void{
+    std.debug.print("Grasshopper hopped {} meters.\n", .{self.distance_hopped});
+  }
 };
 
-const Insect = union(enum) {
-    ant: Ant,
-    bee: Bee,
-    grasshopper: Grasshopper,
-
-    // Thanks to 'inline else', we can think of this print() as
-    // being an interface method. Any member of this union with
-    // a print() method can be treated uniformly by outside
-    // code without needing to know any other details. Cool!
-    pub fn print(self: Insect) void {
-        switch (self) {
-            inline else => |case| return case.print(),
-        }
+const Insect = union(enum){
+  ant: Ant,
+  bee: Bee,
+  grasshopper: Grasshopper,
+  
+  // Thanks to 'inline else', we can think of this print() as
+  // being an interface method. Any member of this union with
+  // a print() method can be treated uniformly by outside
+  // code without needing to know any other details. Cool!
+  pub fn print(self: Insect) void{
+    switch(self){
+      inline else => |case| return case.print(),
     }
+  }
 };
 
-pub fn main() !void {
-    const my_insects = [_]Insect{
-        Insect{ .ant = Ant{ .still_alive = true } },
-        Insect{ .bee = Bee{ .flowers_visited = 17 } },
-        Insect{ .grasshopper = Grasshopper{ .distance_hopped = 32 } },
-    };
-
-    std.debug.print("Daily Insect Report:\n", .{});
-    for (my_insects) |insect| {
-        // Almost done! We want to print() each insect with a
-        // single method call here.
-        ???
-    }
+pub fn main() !void{
+  const my_insects = [_]Insect{
+    Insect{ .ant = Ant{ .still_alive = true } },
+    Insect{ .bee = Bee{ .flowers_visited = 17 } },
+    Insect{ .grasshopper = Grasshopper{ .distance_hopped = 32 } },
+  };
+  
+  std.debug.print("Daily Insect Report:\n", .{});
+  for(my_insects) |insect|{
+    // Almost done! We want to print() each insect with a
+    // single method call here.
+    insect.print();
+  }
 }
 
 // Our print() method in the Insect union above demonstrates
@@ -125,3 +125,4 @@ pub fn main() !void {
 // the interface!
 //
 // Doctor Zoraptera loves it.
+
