@@ -50,20 +50,20 @@
 //
 const std = @import("std");
 
-pub fn main() void {
-
-    // I want to print every number between 1 and 20 that is NOT
-    // divisible by 3 or 5.
-    for (???) |n| {
-
-        // The '%' symbol is the "modulo" operator and it
-        // returns the remainder after division.
-        if (n % 3 == 0) continue;
-        if (n % 5 == 0) continue;
-        std.debug.print("{} ", .{n});
-    }
-
-    std.debug.print("\n", .{});
+pub fn main() void{
+  
+  // I want to print every number between 1 and 20 that is NOT
+  // divisible by 3 or 5.
+  for(1..21) |n|{
+    
+    // The '%' symbol is the "modulo" operator and it
+    // returns the remainder after division.
+    if(n % 3 == 0){ continue; }
+    if(n % 5 == 0){ continue; }
+    std.debug.print("{} ", .{n});
+  }
+  
+  std.debug.print("\n", .{});
 }
 //
 // That's a bit nicer, right?
@@ -71,3 +71,4 @@ pub fn main() void {
 // Of course, both 'while' and 'for' have different advantages.
 // Exercises 11, 12, and 14 would NOT be simplified by switching
 // a 'while' for a 'for'.
+
