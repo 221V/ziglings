@@ -17,12 +17,13 @@
 //
 const print = @import("std").debug.print;
 
-pub fn main() void {
-    var foo_frame = async foo();
+pub fn main() void{
+  var foo_frame = async foo();
 }
 
-fn foo() void {
-    print("Hello ", .{});
-    suspend {}
-    print("async!\n", .{});
+fn foo() void{
+  print("Hello ", .{});
+  suspend {}
+  print("async!\n", .{});
 }
+
